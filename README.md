@@ -34,10 +34,25 @@ all
  - sequenceNumber — per-symbol monotonic counter; the basis of gap/duplicate/out-of-order detection.
  - tradeId — the idempotency key for dedupe (with symbol + sequenceNumber as the composite check)
  - All times as long epoch millis, not strings — avoids timezone/parsing bugs downstream
-TBD
 
 ## Producer Config
-TBD
+ - Thread model - One virtual thread per exchange simulator
+ - Rate control - Fixed target per exchange(200 trades/second, 400 quotes/second)
+ - Exchanges - 3 simulated venues (e.g., XNAS, XNYS, ARCX), one virtual thread each, each publishing for a fixed set of symbols.
+ - Symbols - e.g., AAPL, MSFT, GOOG, AMZN, TSLA, NVDA — each exchange publishes a subset as subsets make partition distribution visible
+ - Key = symbol
+ - Settings
+   - acks = all - Leader waits for all ISR(In sync replicas). Trade-off - Slow but no silent loss on leader failure
+   - enable.idempotence = true - Prevents duplicate writes on retry. Requires ack=all, retries > 0 and max.in.flight <= 5
+   - retries = MAX_VALUE - With idempotence on, retries are safe
+   - linger.ms = 5 - Small batching delay -> bigger batches -> higher throughtput
+   - batch-size = 32kb -  Too small wasters the linger, too large adds memory/latency
+   - compression.type = snappy - Low CPU usage, Trade-off - Extra storage and more bandwidth
+   - max.in.flight = 5 - Max parallelism allowed when enable.idempotence = true
+   - delivery.timeout.ms = 120000 - Upper bound on the retry window
+
+   - `acks=all` + `enable.idempotence=true` is the pair that gives "no loss + no dupes on retry
+
 
 ## Chaos Injection
 TBD

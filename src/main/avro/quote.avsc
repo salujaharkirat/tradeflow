@@ -1,0 +1,14 @@
+{
+  "type": "record",
+  "name": "Quote",
+  "namespace": "com.tradeflow.avro",
+  "fields": [
+    {"name": "symbol",         "type": "string"},
+    {"name": "bid",            "type": "double"},
+    {"name": "ask",            "type": "double"},
+    {"name": "bidSize",        "type": "double"},
+    {"name": "askSize",        "type": "double"},
+    {"name": "sequenceNumber", "type": "long"},
+    {"name": "eventTime",      "type": "long"}
+  ]
+}

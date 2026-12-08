@@ -1,0 +1,16 @@
+{
+  "type": "record",
+  "name": "Trade",
+  "namespace": "com.tradeflow.avro",
+  "fields": [
+    {"name": "tradeId",        "type": "string"},
+    {"name": "symbol",         "type": "string"},
+    {"name": "exchange",       "type": "string"},
+    {"name": "price",          "type": "double"},
+    {"name": "quantity",       "type": "double"},
+    {"name": "side",           "type": {"type": "enum", "name": "Side", "symbols": ["BUY", "SELL"]}},
+    {"name": "sequenceNumber", "type": "long"},
+    {"name": "eventTime",      "type": "long", "doc": "epoch millis, exchange event time"},
+    {"name": "ingestTime",     "type": "long", "doc": "epoch millis, producer receive time"}
+  ]
+}
